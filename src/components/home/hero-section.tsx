@@ -122,31 +122,31 @@ export default function Hero() {
       const isMovingDown = delta > 0;
       const isMovingUp = delta < 0;
 
-      if ((isMovingDown && !isAtEnd) || (isMovingUp && !isAtStart)) {
-        if (e.cancelable) e.preventDefault();
+      // On mobile, blocking the native scroll feels like the app is frozen.
+      // We only intercept if the movements are small or within the list area,
+      // but even then, it's safer to not block the native scroll at all for better UX.
 
-        const THRESHOLD = 25;
-        const MOBILE_COOLDOWN = 80;
+      const THRESHOLD = 40;
+      const MOBILE_COOLDOWN = 100;
 
-        if (
-          now - lastScrollTime.current > MOBILE_COOLDOWN &&
-          absDelta > THRESHOLD
-        ) {
-          if (isMovingDown && !isAtEnd) {
-            setActiveIndex((prev) => prev + 1);
-          } else if (isMovingUp && !isAtStart) {
-            setActiveIndex((prev) => prev - 1);
-          }
-
-          touchStartRef.current = touchEnd;
-          lastScrollTime.current = now;
+      if (
+        now - lastScrollTime.current > MOBILE_COOLDOWN &&
+        absDelta > THRESHOLD
+      ) {
+        if (isMovingDown && !isAtEnd) {
+          setActiveIndex((prev) => prev + 1);
+        } else if (isMovingUp && !isAtStart) {
+          setActiveIndex((prev) => prev - 1);
         }
+
+        touchStartRef.current = touchEnd;
+        lastScrollTime.current = now;
       }
     };
 
     window.addEventListener("wheel", handleWheel, { passive: false });
     window.addEventListener("touchstart", handleTouchStart, { passive: true });
-    window.addEventListener("touchmove", handleTouchMove, { passive: false });
+    window.addEventListener("touchmove", handleTouchMove, { passive: true });
 
     return () => {
       window.removeEventListener("wheel", handleWheel);
@@ -169,20 +169,37 @@ export default function Hero() {
       ref={containerRef}
       className="relative w-full min-h-screen md:min-h-[750px] lg:min-h-[750px] flex items-center justify-center"
     >
-      {/* Background Gradient - Overflows to next section */}
-      <div className="absolute inset-0 z-0 pointer-events-none select-none">
+      {/* Background Gradient - Optimized for performance */}
+      <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
+        {/* Desktop Blobs */}
         <div
-          className="absolute top-1/2 -right-[15%] -translate-y-1/2 w-[120%] h-[250%] rounded-full opacity-70 mix-blend-multiply blur-[140px]"
+          className="hidden lg:block absolute top-1/2 -right-[15%] -translate-y-1/2 w-[120%] h-[250%] rounded-full opacity-60 mix-blend-multiply blur-[120px] will-change-transform"
           style={{
             background:
-              "radial-gradient(circle, rgba(34, 197, 94, 0.45) 0%, rgba(20, 184, 166, 0.15) 50%, transparent 70%)",
+              "radial-gradient(circle, rgba(34, 197, 94, 0.4) 0%, rgba(20, 184, 166, 0.1) 50%, transparent 70%)",
           }}
         />
         <div
-          className="absolute -top-[10%] -right-[5%] w-[80%] h-[150%] rounded-full opacity-40 mix-blend-multiply blur-[110px]"
+          className="hidden lg:block absolute -top-[10%] -right-[5%] w-[80%] h-[150%] rounded-full opacity-40 mix-blend-multiply blur-[100px] will-change-transform"
           style={{
             background:
-              "radial-gradient(circle, rgba(132, 204, 22, 0.35) 0%, transparent 70%)",
+              "radial-gradient(circle, rgba(132, 204, 22, 0.3) 0%, transparent 70%)",
+          }}
+        />
+
+        {/* Mobile-specific lighter background to avoid GPU lag */}
+        <div
+          className="lg:hidden absolute top-0 right-0 w-full h-[150%] opacity-50 blur-[80px] will-change-transform"
+          style={{
+            background:
+              "radial-gradient(circle at 100% 20%, rgba(34, 197, 94, 0.35) 0%, rgba(20, 184, 166, 0.1) 40%, transparent 70%)",
+          }}
+        />
+        <div
+          className="lg:hidden absolute bottom-0 left-0 w-full h-full opacity-30 blur-[60px] will-change-transform"
+          style={{
+            background:
+              "radial-gradient(circle at 0% 80%, rgba(132, 204, 22, 0.2) 0%, transparent 60%)",
           }}
         />
       </div>
