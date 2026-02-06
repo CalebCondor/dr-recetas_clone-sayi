@@ -170,20 +170,6 @@ export default function Hero() {
       ref={containerRef}
       className="relative w-full min-h-screen md:min-h-[750px] lg:min-h-[750px] flex items-center justify-center"
     >
-      <div className="absolute top-0 left-0 w-full h-full lg:h-[180%] z-0 lg:hidden">
-        <BackgroundGradientAnimation
-          containerClassName="!h-full !w-full blur-[40px] will-change-transform"
-          firstColor="34, 197, 94" // green-500 (Mucho más intenso)
-          secondColor="16, 185, 129" // emerald-500
-          thirdColor="22, 163, 74" // green-600 (Saturado)
-          fourthColor="5, 150, 105" // emerald-600
-          fifthColor="20, 184, 166" // teal-500
-          pointerColor="34, 197, 94"
-          size="150%"
-          blendingValue="multiply"
-          interactive={true}
-        />
-      </div>
       <div className="relative z-10 w-full px-6 md:px-12 lg:px-[8%] flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-32 xl:gap-40 text-center lg:text-left pt-12 lg:py-16">
         <div className="flex-1 w-full max-w-4xl sm:mt-10">
           <h1 className="text-[2.6rem] leading-[1.1] sm:text-5xl md:text-6xl lg:text-[3.5rem] xl:text-[4.2rem] 2xl:text-[4.8rem] font-bold text-slate-900 mb-8 lg:mb-10 tracking-tight text-balance">
