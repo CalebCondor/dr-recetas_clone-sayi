@@ -126,7 +126,10 @@ export function ServicesSection({ services }: ServicesSectionProps) {
   };
 
   return (
-    <section id="servicios" className="w-full py-12 md:py-24 relative bg-white">
+    <section
+      id="servicios"
+      className="w-full py-12 md:py-24 relative bg-transparent"
+    >
       <div className="w-full px-6 md:px-12 lg:px-[8%]">
         <div className="mb-12 text-left">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">

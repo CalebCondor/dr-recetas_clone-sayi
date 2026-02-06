@@ -12,7 +12,6 @@ import {
   TestTube2,
 } from "lucide-react";
 import { TypingAnimation } from "@/components/ui/typing-animation";
-import { BackgroundGradientAnimation } from "@/components/ui/background-gradient-animation";
 
 const consultations = [
   {
@@ -170,6 +169,24 @@ export default function Hero() {
       ref={containerRef}
       className="relative w-full min-h-screen md:min-h-[750px] lg:min-h-[750px] flex items-center justify-center"
     >
+      {/* Background Gradient - Overflows to next section */}
+      <div className="absolute inset-0 z-0 pointer-events-none select-none">
+        <div
+          className="absolute top-1/2 -right-[15%] -translate-y-1/2 w-[120%] h-[250%] rounded-full opacity-70 mix-blend-multiply blur-[140px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(34, 197, 94, 0.45) 0%, rgba(20, 184, 166, 0.15) 50%, transparent 70%)",
+          }}
+        />
+        <div
+          className="absolute -top-[10%] -right-[5%] w-[80%] h-[150%] rounded-full opacity-40 mix-blend-multiply blur-[110px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(132, 204, 22, 0.35) 0%, transparent 70%)",
+          }}
+        />
+      </div>
+
       <div className="relative z-10 w-full px-6 md:px-12 lg:px-[8%] flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-32 xl:gap-40 text-center lg:text-left pt-12 lg:py-16">
         <div className="flex-1 w-full max-w-4xl sm:mt-10">
           <h1 className="text-[2.6rem] leading-[1.1] sm:text-5xl md:text-6xl lg:text-[3.5rem] xl:text-[4.2rem] 2xl:text-[4.8rem] font-bold text-slate-900 mb-8 lg:mb-10 tracking-tight text-balance">
